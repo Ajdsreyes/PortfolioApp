@@ -1,0 +1,69 @@
+﻿@{
+    ViewData["Title"] = "About Me";
+}
+
+<div class="minimal-about-container">
+    <section class="about-intro">
+        <div class="profile-circle">
+            <img src="~/Picture/Image.jpg" alt="Ariane Joy" />
+        </div>
+        <div class="intro-text">
+            <h1>Hello 👋 ,</h1>
+            <p>
+                I'm <strong>Ariane Joy</strong>, a creative 3rd Year Computer Science student
+                at PUP Manila, with strong design instincts and a love for coding. I explore
+                the intersection of design and infrastructure as I pursue a career as a <strong>Cloud Architect</strong>.
+                My focus is on building secure and scalable environments while crafting clean and seamless user interfaces.
+            </p>
+            <p>
+                Outside of technology, I enjoy reading self-help books, playing mobile games, and watching series, anime,
+                and movies, as these activities help fuel my creativity and balance my analytical mindset.
+            </p>
+        </div>
+    </section>
+
+    <section class="experience-section">
+        <h2>Experience & Skills</h2>
+
+        <div class="exp-card">
+            <div class="exp-header">
+                <span class="company">Technical Toolbox</span>
+                <span class="duration">2025</span>
+            </div>
+            <p class="role">C, C#, Java</p>
+            <p class="role">Figma, HTML, CSS</p>
+            <p class="role">Azure Fundamentals, ASP.NET Core, Cisco, MySQL</p>
+        </div>
+
+        <div class="exp-card">
+            <div class="exp-header">
+                <span class="company">Areas of Interest</span>
+                <span class="duration">Exploring</span>
+            </div>
+            <p class="role">Cloud Architecture, Front-end Development, UX Research, Cybersecurity</p>
+        </div>
+
+        <div class="exp-card highlight-card">
+            <div class="exp-header">
+                <span class="company">Current Reading Selection</span>
+                <span class="duration">Mindset</span>
+            </div>
+            <p class="role">"Love for Imperfect Things" by Haemin Sunim</p>
+            <p class="role">"I Want to Die but I Want to Eat Tteokbokki" by Baek Sehee</p>
+        </div>
+    </section>
+
+    <section class="help-section">
+        <h2>Let's work together</h2>
+        <p class="section-subtitle">Have a project in mind? Fill out the form below and I'll get back to you.</p>
+
+        <div class="glass-card start-project-card">
+            <div class="help-icon"><i class="fas fa-rocket"></i></div>
+            <h3>Start a Collaboration</h3>
+            <p>Select a service to get a specialized consultation for your needs.</p>
+            <a asp-controller="Home" asp-action="RequestForm" class="btn-primary" style="width: auto; padding: 12px 30px;">
+                Fill out Request Form
+            </a>
+        </div>
+    </section>
+</div>

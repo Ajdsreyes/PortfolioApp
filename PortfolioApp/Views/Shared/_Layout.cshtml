@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Ariane Joy</title>
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <header>
+        <nav class="navbar-custom">
+            <div class="nav-left">Latest Visit: 🇵🇭 Manila, PH</div>
+
+            <div class="nav-center">
+                <a asp-controller="Home" asp-action="Index"
+                   class="nav-pill @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["Action"]?.ToString() == "Index" ? "active" : "")">
+                    Home
+                </a>
+
+                <a asp-controller="Projects" asp-action="Index"
+                   class="nav-pill @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Projects" ? "active" : "")">
+                    My Projects
+                </a>
+
+                <a asp-controller="Home" asp-action="About"
+                   class="nav-pill @(ViewContext.RouteData.Values["Action"]?.ToString() == "About" ? "active" : "")">
+                    About Me
+                </a>
+            </div>
+
+            <div class="nav-right">08:48 (PST)</div>
+        </nav>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <footer class="glass-footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <p>&copy; 2025 Ariane Joy | Aspiring Cloud Architect</p>
+                <p>3rd Year Computer Science Student @@ PUP</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="https://github.com/Ajdsreyes" target="_blank" title="GitHub">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/ajmdsreyes/" target="_blank" title="LinkedIn">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="mailto:ajmdelosreyes03@email.com" title="Email">
+                    <i class="fas fa-envelope"></i> Email
+                </a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
