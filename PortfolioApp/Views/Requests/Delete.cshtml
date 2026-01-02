@@ -1,0 +1,54 @@
+﻿@model PortfolioApp.Models.Request
+
+@{
+    ViewData["Title"] = "Delete Request";
+}
+
+<div class="center-wrapper">
+    <div class="glass-card delete-card">
+
+        <h2 class="glass-title danger-text">
+            Confirm Deletion
+        </h2>
+
+        <p style="text-align:center; opacity:0.85; margin-bottom:30px;">
+            Are you sure you want to delete this service request?
+            <br />
+            This action <strong>cannot be undone</strong>.
+        </p>
+
+        <div class="glass-table-wrapper" style="margin-bottom:50px;">
+            <table class="glass-table">
+                <tr>
+                    <th>Full Name</th>
+                    <td>@Model.FullName</td>
+                </tr>
+                <tr>
+                    <th>Email</th>
+                    <td>@Model.Email</td>
+                </tr>
+                <tr>
+                    <th>Service</th>
+                    <td>@Model.Subject</td>
+                </tr>
+                <tr>
+                    <th>Date Submitted</th>
+                    <td>@Model.DateSubmitted.ToString("MMM dd, yyyy")</td>
+                </tr>
+            </table>
+        </div>
+
+        <form asp-action="Delete" method="post" style="display:flex; justify-content:center; gap:15px;">
+            <input type="hidden" asp-for="Id" />
+
+            <button type="submit" class="glass-btn danger">
+                Yes, Delete
+            </button>
+
+            <a asp-action="Index" class="glass-btn">
+                Cancel
+            </a>
+        </form>
+
+    </div>
+</div>

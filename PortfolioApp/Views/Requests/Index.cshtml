@@ -1,0 +1,49 @@
+﻿@model IEnumerable<PortfolioApp.Models.Request>
+
+@{
+    ViewData["Title"] = "View Requests";
+}
+
+<div class="center-wrapper">
+    <div class="glass-card wide-card">
+
+        <h2 class="glass-title">Service Requests</h2>
+
+        <div class="stats-box">
+            <p>Total Requests: <strong>@Model.Count()</strong></p>
+        </div>
+
+        <table class="glass-table">
+            <thead>
+                <tr>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Subject</th>
+                    <th>Message</th>
+                    <th>Date Submitted</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.FullName</td>
+                        <td>@item.Email</td>
+                        <td>@item.Subject</td>
+                        <td>@item.Message</td>
+                        <td>@item.DateSubmitted.ToString("MMM dd, yyyy")</td>
+                        <td>
+                        <td class="actions-col">
+                            <div class="action-buttons">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="glass-btn small">View</a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="glass-btn small">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="glass-btn small danger">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>

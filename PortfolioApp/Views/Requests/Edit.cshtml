@@ -1,0 +1,39 @@
+﻿@model PortfolioApp.Models.Request
+
+<div class="center-wrapper">
+    <div class="glass-card start-project-card">
+
+        <h2 class="glass-title">Edit Request</h2>
+
+        <form asp-action="Edit" method="post" class="custom-form">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input asp-for="FullName" />
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input asp-for="Email" />
+            </div>
+
+            <div class="form-group">
+                <label>Service</label>
+                <input asp-for="Subject" />
+            </div>
+
+            <div class="form-group">
+                <label>Message</label>
+                <textarea asp-for="Message"></textarea>
+            </div>
+
+            <div class="action-buttons">
+                <button type="submit" class="glass-btn">Save Changes</button>
+                <a asp-action="Index" class="glass-btn">Cancel</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>

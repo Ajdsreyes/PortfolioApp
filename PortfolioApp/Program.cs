@@ -1,12 +1,15 @@
+﻿using Microsoft.EntityFrameworkCore;
+using PortfolioApp.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// This allows you to use Controllers and Razor Views (.cshtml files)
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
@@ -14,15 +17,10 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
-// This allows your CSS, JS, and Images in wwwroot to be served
 app.UseStaticFiles();
-
 app.UseRouting();
 app.UseAuthorization();
 
-// This Maps your URLs. 
-// E.g., yourdomain.com/Home/Index
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");

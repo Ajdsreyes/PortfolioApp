@@ -1,0 +1,40 @@
+﻿@model IEnumerable<PortfolioApp.Models.Request>
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="center-wrapper">
+    <div class="glass-card wide-card">
+
+        <h1 class="glass-title">Dashboard</h1>
+
+        <div class="stats-box">
+            <h2>Total Requests</h2>
+            <p>@ViewBag.TotalRequests</p>
+        </div>
+
+        <table class="glass-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Service</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td>@r.FullName</td>
+                        <td>@r.Email</td>
+                        <td>@r.Subject</td>
+                        <td>@r.DateSubmitted.ToString("MMM dd, yyyy")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>

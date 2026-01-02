@@ -1,44 +1,52 @@
-﻿@{
+﻿@model PortfolioApp.Models.Request
+@{
     ViewData["Title"] = "Request a Service";
 }
 
 <div class="center-wrapper">
-    <div class="form-container">
-        <div class="about-header" style="text-align: center; margin-bottom: 30px;">
+    <div class="glass-card start-project-card">
+
+        <div class="about-header" style="text-align:center; margin-bottom:30px;">
             <h1>Let's <span>Connect</span></h1>
-            <p style="color: #888;">Fill out the details below to start our collaboration.</p>
+            <p style="color:#888;">
+                Fill out the details below to start our collaboration.
+            </p>
         </div>
 
-        <form asp-action="SubmitRequest" method="post" class="glass-card custom-form">
+        <form asp-controller="Requests" asp-action="Create" method="post" class="custom-form">
+            @Html.AntiForgeryToken()
+
             <div class="form-group">
                 <label>Full Name</label>
-                <input type="text" name="name" placeholder="Your Name" required />
+                <input asp-for="FullName" class="input-field" />
             </div>
 
             <div class="form-group">
-                <label>Email Address</label>
-                <input type="email" name="email" placeholder="email@@example.com" required />
+                <label>Email</label>
+                <input asp-for="Email" class="input-field" />
             </div>
 
             <div class="form-group">
                 <label>What do you need help with?</label>
-                <select name="selectedService" class="custom-select" required>
-                    <option value="" disabled selected>Select a service...</option>
-                    @foreach (var service in ViewBag.ServiceOptions)
-                    {
-                        <option value="@service">@service</option>
-                    }
+                <select asp-for="Subject" class="custom-select">
+                    <option value="">Select one</option>
+                    <option>UI Designer</option>
+                    <option>UX Researcher</option>
+                    <option>Cloud Architect</option>
+                    <option>Front-End Developer</option>
+                    <option>Other</option>
                 </select>
             </div>
 
             <div class="form-group">
-                <label>Message / Project Details</label>
-                <textarea name="message" rows="5" placeholder="Tell me more about your project..." required></textarea>
+                <label>Message</label>
+                <textarea asp-for="Message" rows="5"></textarea>
             </div>
 
-            <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer;">
+            <button type="submit" class="btn-primary">
                 Send Request
             </button>
         </form>
+
     </div>
 </div>

@@ -6,49 +6,38 @@ namespace PortfolioApp.Controllers
 {
     public class HomeController : Controller
     {
-        // Index
+        // Home page
         public IActionResult Index()
         {
             return View();
         }
 
-        // About Me page action
+        // About Me page
         public IActionResult About()
         {
-            ViewData["Title"] = "About Me";
             return View();
         }
 
-        public IActionResult Privacy()
+        // Request form page 
+        public IActionResult RequestForm()
         {
             return View();
         }
 
+        // Success page 
+        public IActionResult Success()
+        {
+            return View();
+        }
+
+        // Error page 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        } 
-
-        public IActionResult RequestForm()
-        {
-            // Dropdown list
-            var services = new List<string> {
-        "UI Designer",
-        "UX Researcher",
-        "Cloud Architect",
-        "Front-End Developer",
-        "Other"
-    };
-            ViewBag.ServiceOptions = services;
-            return View();
-        }
-
-        [HttpPost]
-        public IActionResult SubmitRequest(string name, string email, string selectedService, string message)
-        {
-            // For database in ever (Next activity)
-            return RedirectToAction("Success");
+            return View(new ErrorViewModel
+            {
+                RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
+            });
         }
     }
 }

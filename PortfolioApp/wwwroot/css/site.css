@@ -1,4 +1,4 @@
-/* Style */
+﻿/* Style */
 :root {
     --primary-blue: #004AAD;
     --accent-blue: #C1DBF0;
@@ -9,17 +9,25 @@
     --bg-dark: #050505;
 }
 
+html, body {
+    height: 100%;
+}
+
 html {
     background-color: var(--bg-dark);
 }
 
 body.dark-theme {
-    background-color: transparent; /* Allows video to show through */
+    background-color: transparent;
     color: var(--text-main);
     font-family: 'Inter', sans-serif;
     margin: 0;
     overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
+
 
 /* Navigation */
 header {
@@ -165,21 +173,6 @@ header {
     z-index: 2;
 }
 
-.glass-card {
-    width: 320px;
-    padding: 25px;
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    color: white;
-    display: flex;
-    flex-direction: column;
-}
-
     .glass-card:hover {
         transform: translateY(-15px);
         background: rgba(255, 255, 255, 0.12);
@@ -245,8 +238,9 @@ header {
     backdrop-filter: blur(10px);
     border-top: 1px solid var(--glass-border);
     color: white;
-    margin-top: 100px;
+    margin-top: auto;
 }
+
 
 .footer-container {
     max-width: 1100px;
@@ -654,8 +648,8 @@ header {
     display: flex;
     justify-content: center; 
     align-items: center; 
-    min-height: 80vh; 
-    padding: 40px 20px;
+    min-height: 85vh; 
+    padding: 60px 20px;
 }
 
 .form-container {
@@ -663,21 +657,149 @@ header {
     max-width: 600px; 
 }
 
-/* Glass card and other alignment */
-.custom-form {
-    width: 100%;
-    padding: 40px !important;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+.glass-card {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 30px;
+    width: 420px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
 }
 
-/* Dropdown (Request Form) */
-.custom-select {
+.wide-card {
+    width: 1200px;
+}
+
+.glass-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.glass-input {
     width: 100%;
-    background-color: rgba(255, 255, 255, 0.05);
-    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+}
+
+.glass-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.glass-table th,
+.glass-table td {
     padding: 12px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.glass-btn {
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+.glass-btn.small {
+    padding: 6px 10px;
+    font-size: 0.9rem;
+}
+
+.glass-btn.danger {
+    background: rgba(255, 0, 0, 0.4);
+}
+
+.stats-box {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.danger-text {
+    color: #ffb3b3;
+}
+
+.actions-header {
+    text-align: center;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.inline-form {
+    margin: 0;
+}
+
+
+/* Table spacing fixes */
+.glass-table th,
+.glass-table td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Center Actions header perfectly */
+.actions-header {
+    text-align: center;
+}
+
+/* Center buttons inside Actions */
+.actions-cell {
+    text-align: center;
+}
+
+/* Align Actions column */
+.actions-cell {
+    text-align: center;
+}
+
+/* Align Actions column */
+.actions-col {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Success Page */
+.success-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .success-icon i {
+        font-size: 1.8rem;
+        color: var(--accent-blue);
+    }
+
+.success-text {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 420px;
+    margin: 0 auto 35px;
+}
+
+.success-actions {
+    display: flex;
+    justify-content: center;
+}
+
+/* Delete page card width */
+.delete-card {
+    max-width: 520px; /* adjust as needed */
+    width: 100%;
 }

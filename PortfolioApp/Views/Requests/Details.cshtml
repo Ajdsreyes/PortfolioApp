@@ -1,0 +1,45 @@
+﻿@model PortfolioApp.Models.Request
+
+@{
+    ViewData["Title"] = "Request Details";
+}
+
+<div class="center-wrapper">
+    <div class="glass-card start-project-card">
+
+        <h2 class="glass-title">Request Details</h2>
+
+        <div class="custom-form">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input value="@Model.FullName" class="glass-input" readonly />
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input value="@Model.Email" class="glass-input" readonly />
+            </div>
+
+            <div class="form-group">
+                <label>Service</label>
+                <input value="@Model.Subject" class="glass-input" readonly />
+            </div>
+
+            <div class="form-group">
+                <label>Message</label>
+                <textarea class="glass-input" rows="4" readonly>@Model.Message</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Date Submitted</label>
+                <input value="@Model.DateSubmitted.ToString("MMM dd, yyyy")" class="glass-input" readonly />
+            </div>
+
+            <div class="card-actions">
+                <a asp-action="Index" class="glass-btn">Back</a>
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="glass-btn">Edit</a>
+            </div>
+        </div>
+
+    </div>
+</div>
